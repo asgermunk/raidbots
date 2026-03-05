@@ -45,8 +45,8 @@ from datetime import datetime, timezone
 
 RAIDBOTS_SIM_URL  = 'https://www.raidbots.com/sim'
 RAIDBOTS_JOB_URL  = 'https://www.raidbots.com/api/job'
-DEFAULT_DELAY_SECONDS = 8
-POLL_INTERVAL_SECONDS = 30
+DEFAULT_DELAY_SECONDS = 3
+POLL_INTERVAL_SECONDS = 10
 
 
 def _make_headers(cookie: str) -> dict:
@@ -202,10 +202,10 @@ def poll_jobs(jobs_dir: str, cookie: str):
     ]
 
     if not pending:
-        print("All jobs already complete (or none submitted yet).")
+        print("All jobs already complete (or none submitted yet).", flush=True)
         return
 
-    print(f"Polling {len(pending)} job(s) until complete...\n")
+    print(f"Polling {len(pending)} job(s) until complete...\n", flush=True)
 
     while pending:
         still_pending = []
@@ -216,7 +216,7 @@ def poll_jobs(jobs_dir: str, cookie: str):
                 job_obj = status_resp.get('job', status_resp)
                 state = job_obj.get('state', 'unknown')
                 stage = job_obj.get('stage', '')
-                print(f"  {job_file} ({sim_id}): {state} {stage}")
+                print(f"  {job_file} ({sim_id}): {state} {stage}", flush=True)
 
                 if state == 'complete':
                     log['submissions'][job_file]['status'] = 'complete'
@@ -229,19 +229,19 @@ def poll_jobs(jobs_dir: str, cookie: str):
                 else:
                     still_pending.append((job_file, entry))
             except RuntimeError as e:
-                print(f"  {job_file}: poll error — {e}")
+                print(f"  {job_file}: poll error — {e}", flush=True)
                 still_pending.append((job_file, entry))
 
         save_submission_log(log_path, log)
         pending = still_pending
 
         if pending:
-            print(f"\n  {len(pending)} job(s) still running. Checking again in {POLL_INTERVAL_SECONDS}s...\n")
+            print(f"\n  {len(pending)} job(s) still running. Checking again in {POLL_INTERVAL_SECONDS}s...\n", flush=True)
             time.sleep(POLL_INTERVAL_SECONDS)
 
-    print("\nAll jobs complete!")
-    print(f"Updated submission log: {log_path}")
-    print("Run raidbots_merger.py to aggregate results.")
+    print("\nAll jobs complete!", flush=True)
+    print(f"Updated submission log: {log_path}", flush=True)
+    print("Run raidbots_merger.py to aggregate results.", flush=True)
 
 
 def main():

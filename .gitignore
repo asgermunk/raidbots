@@ -1,0 +1,28 @@
+# Cookie file (contains sensitive session data)
+.cookie
+
+# Job files and results
+jobs/
+
+# Old sim inputs
+oldsims/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

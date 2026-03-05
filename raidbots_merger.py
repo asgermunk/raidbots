@@ -272,7 +272,7 @@ def write_csv(merged: dict, path: str):
     print(f"CSV  results: {path}")
 
 
-def print_summary(merged: dict, top_n: int = 10, simid_map: dict = None):
+def print_summary(merged: dict, top_n: int = None, simid_map: dict = None):
     ranked = merged['ranked_combos']
     baseline = merged.get('baseline_dps')
 
@@ -284,13 +284,14 @@ def print_summary(merged: dict, top_n: int = 10, simid_map: dict = None):
     print(f"  {'Rank':<5} {'Combo':<30} {'Mean DPS':>12} {'±Error':>10} {'vs Base':>10}")
     print(f"  {'-'*5} {'-'*30} {'-'*12} {'-'*10} {'-'*10}")
 
-    for i, combo in enumerate(ranked[:top_n], 1):
+    display_list = ranked if top_n is None else ranked[:top_n]
+    for i, combo in enumerate(display_list, 1):
         mean = f"{combo['mean']:,.1f}" if combo['mean'] else 'N/A'
         err = f"±{combo['mean_error']:.1f}" if combo.get('mean_error') else ''
         diff = f"{combo['diff_pct']:+.2f}%" if combo.get('diff_pct') is not None else ''
         print(f"  {i:<5} {combo['name']:<30} {mean:>12} {err:>10} {diff:>10}")
 
-    if len(ranked) > top_n:
+    if top_n is not None and len(ranked) > top_n:
         print(f"  ... and {len(ranked) - top_n} more (see full output files)")
 
     if ranked and simid_map:
@@ -333,8 +334,8 @@ def main():
                              '(skips download if provided)')
     parser.add_argument('--output-dir', default=None,
                         help='Where to write ranked_results.json/.csv (default: jobs_dir)')
-    parser.add_argument('--top', type=int, default=10,
-                        help='How many top combos to print in summary (default: 10)')
+    parser.add_argument('--top', type=int, default=None,
+                        help='Limit summary output to top N combos (default: show all)')
 
     args = parser.parse_args()
 

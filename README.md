@@ -10,7 +10,7 @@ In the folder open a cli and run the following command
 python raidbots_gui.py
 ´´´
 ## step 4
-Follow the instructions in the gui upload 
+Follow the instructions in the gui
 Scale the number of jobs as needed, the more iterations the more jobs needed.
 ## step 5
-Once the sims have been split, submitted and ran you can merge them and see the best possible combination with a link to raidbots to view it in your browser
+Once ready click start sim.
